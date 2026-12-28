@@ -1,0 +1,23 @@
+Clean-clone rerun transcript, 2026-12-27 (local)
+================================================
+
+Source tree committed as 5de6f2c573386b289e1f7d2db31525757ba882d7
+(harness, logs, report, index, pin script, workflows, README,
+ci-evidence; this transcript and MANIFEST.sha256 were added in the
+following commit).
+
+$ git clone -q <pack-pathfinding> /tmp/night27-pathfinding-clean
+$ cd /tmp/night27-pathfinding-clean
+$ EV=evidence/2026-12-27-pathfinding
+$ python3 "$EV/harness/model.py" /tmp/pathfinding-clean.json > /tmp/pathfinding-clean.log
+harness_exit:0
+$ diff "$EV/logs/harness.json" /tmp/pathfinding-clean.json && echo JSON_IDENTICAL
+JSON_IDENTICAL
+$ diff "$EV/logs/harness.log" /tmp/pathfinding-clean.log && echo LOG_IDENTICAL
+LOG_IDENTICAL
+$ tail -2 /tmp/pathfinding-clean.log
+passed 60/60
+digest_sha256 6673b32143951202e8fd9354c5690446ff1c41107d4083c7490c4050ede59b02
+
+Result: clean-clone harness output is byte-identical to the recorded
+logs/harness.json and logs/harness.log.
