@@ -1,0 +1,488 @@
+{
+  "cases": [
+    {
+      "case": "XRP to XRP",
+      "expected": "'pt_XRP_to_XRP'",
+      "id": "PT01",
+      "observed": "'pt_XRP_to_XRP'",
+      "pass": true,
+      "stage": "payment-type"
+    },
+    {
+      "case": "XRP to non-XRP",
+      "expected": "'pt_XRP_to_nonXRP'",
+      "id": "PT02",
+      "observed": "'pt_XRP_to_nonXRP'",
+      "pass": true,
+      "stage": "payment-type"
+    },
+    {
+      "case": "non-XRP to XRP",
+      "expected": "'pt_nonXRP_to_XRP'",
+      "id": "PT03",
+      "observed": "'pt_nonXRP_to_XRP'",
+      "pass": true,
+      "stage": "payment-type"
+    },
+    {
+      "case": "non-XRP same currency",
+      "expected": "'pt_nonXRP_to_same'",
+      "id": "PT04",
+      "observed": "'pt_nonXRP_to_same'",
+      "pass": true,
+      "stage": "payment-type"
+    },
+    {
+      "case": "non-XRP cross currency",
+      "expected": "'pt_nonXRP_to_nonXRP'",
+      "id": "PT05",
+      "observed": "'pt_nonXRP_to_nonXRP'",
+      "pass": true,
+      "stage": "payment-type"
+    },
+    {
+      "case": "zero destination amount",
+      "expected": "False",
+      "id": "FP01",
+      "observed": "False",
+      "pass": true,
+      "stage": "find-paths"
+    },
+    {
+      "case": "same account same currency",
+      "expected": "False",
+      "id": "FP02",
+      "observed": "False",
+      "pass": true,
+      "stage": "find-paths"
+    },
+    {
+      "case": "source is effective dst, default may work",
+      "expected": "True",
+      "id": "FP03",
+      "observed": "True",
+      "pass": true,
+      "stage": "find-paths"
+    },
+    {
+      "case": "no ledger",
+      "expected": "False",
+      "id": "FP04",
+      "observed": "False",
+      "pass": true,
+      "stage": "find-paths"
+    },
+    {
+      "case": "invalid source account",
+      "expected": "False",
+      "id": "FP05",
+      "observed": "False",
+      "pass": true,
+      "stage": "find-paths"
+    },
+    {
+      "case": "non-existent gateway",
+      "expected": "False",
+      "id": "FP06",
+      "observed": "False",
+      "pass": true,
+      "stage": "find-paths"
+    },
+    {
+      "case": "new account not funded in XRP",
+      "expected": "False",
+      "id": "FP07",
+      "observed": "False",
+      "pass": true,
+      "stage": "find-paths"
+    },
+    {
+      "case": "new account below reserve",
+      "expected": "False",
+      "id": "FP08",
+      "observed": "False",
+      "pass": true,
+      "stage": "find-paths"
+    },
+    {
+      "case": "new account at reserve proceeds",
+      "expected": "'proceed'",
+      "id": "FP09",
+      "observed": "'proceed'",
+      "pass": true,
+      "stage": "find-paths"
+    },
+    {
+      "case": "search level filters costlier path types",
+      "expected": "(True, ['sfd', 'sfad'])",
+      "id": "FP10",
+      "observed": "(True, ['sfd', 'sfad'])",
+      "pass": true,
+      "stage": "find-paths"
+    },
+    {
+      "case": "complete paths over 1000 stops search",
+      "expected": "(True, ['sfd'])",
+      "id": "FP11",
+      "observed": "(True, ['sfd'])",
+      "pass": true,
+      "stage": "find-paths"
+    },
+    {
+      "case": "continue callback false aborts",
+      "expected": "(False, [])",
+      "id": "FP12",
+      "observed": "(False, [])",
+      "pass": true,
+      "stage": "find-paths"
+    },
+    {
+      "case": "XRP to XRP table is empty",
+      "expected": "[]",
+      "id": "TB01",
+      "observed": "[]",
+      "pass": true,
+      "stage": "path-table"
+    },
+    {
+      "case": "table sizes by payment type",
+      "expected": "[0, 7, 6, 12, 12]",
+      "id": "TB02",
+      "observed": "[0, 7, 6, 12, 12]",
+      "pass": true,
+      "stage": "path-table"
+    },
+    {
+      "case": "makePath letters to node types",
+      "expected": "['nt_SOURCE', 'nt_BOOKS', 'nt_ACCOUNTS', 'nt_DEST_BOOK', 'nt_DESTINATION']",
+      "id": "TB03",
+      "observed": "['nt_SOURCE', 'nt_BOOKS', 'nt_ACCOUNTS', 'nt_DEST_BOOK', 'nt_DESTINATION']",
+      "pass": true,
+      "stage": "path-table"
+    },
+    {
+      "case": "level 0 searches nothing",
+      "expected": "(True, [])",
+      "id": "TB04",
+      "observed": "(True, [])",
+      "pass": true,
+      "stage": "path-table"
+    },
+    {
+      "case": "level 7 same-currency reaches saaad",
+      "expected": "'saaad'",
+      "id": "TB05",
+      "observed": "'saaad'",
+      "pass": true,
+      "stage": "path-table"
+    },
+    {
+      "case": "smallest useful is amount/(maxPaths+2)",
+      "expected": "20.0",
+      "id": "LQ01",
+      "observed": "20.0",
+      "pass": true,
+      "stage": "liquidity"
+    },
+    {
+      "case": "convert-all minimum is largest amount",
+      "expected": "'largest'",
+      "id": "LQ02",
+      "observed": "'largest'",
+      "pass": true,
+      "stage": "liquidity"
+    },
+    {
+      "case": "first calculation failure returned",
+      "expected": "('tecPATH_DRY', None, None)",
+      "id": "LQ03",
+      "observed": "('tecPATH_DRY', None, None)",
+      "pass": true,
+      "stage": "liquidity"
+    },
+    {
+      "case": "second calculation adds liquidity",
+      "expected": "('tesSUCCESS', 90, 1000000)",
+      "id": "LQ04",
+      "observed": "('tesSUCCESS', 90, 1000000)",
+      "pass": true,
+      "stage": "liquidity"
+    },
+    {
+      "case": "second failure keeps first liquidity",
+      "expected": "('tesSUCCESS', 50, 2000000)",
+      "id": "LQ05",
+      "observed": "('tesSUCCESS', 50, 2000000)",
+      "pass": true,
+      "stage": "liquidity"
+    },
+    {
+      "case": "convert-all skips second calculation",
+      "expected": "('tesSUCCESS', 50, 1000000)",
+      "id": "LQ06",
+      "observed": "('tesSUCCESS', 50, 1000000)",
+      "pass": true,
+      "stage": "liquidity"
+    },
+    {
+      "case": "exception becomes tefEXCEPTION",
+      "expected": "('tefEXCEPTION', None, None)",
+      "id": "LQ07",
+      "observed": "('tefEXCEPTION', None, None)",
+      "pass": true,
+      "stage": "liquidity"
+    },
+    {
+      "case": "lower quality (in/out) ranks first",
+      "expected": "[1, 0]",
+      "id": "RK01",
+      "observed": "[1, 0]",
+      "pass": true,
+      "stage": "ranking"
+    },
+    {
+      "case": "quality tie: more liquidity first",
+      "expected": "[1, 0]",
+      "id": "RK02",
+      "observed": "[1, 0]",
+      "pass": true,
+      "stage": "ranking"
+    },
+    {
+      "case": "liquidity tie: shorter path first",
+      "expected": "[1, 0]",
+      "id": "RK03",
+      "observed": "[1, 0]",
+      "pass": true,
+      "stage": "ranking"
+    },
+    {
+      "case": "full tie: higher index first",
+      "expected": "[1, 0]",
+      "id": "RK04",
+      "observed": "[1, 0]",
+      "pass": true,
+      "stage": "ranking"
+    },
+    {
+      "case": "convert-all ignores quality",
+      "expected": "[0, 1]",
+      "id": "RK05",
+      "observed": "[0, 1]",
+      "pass": true,
+      "stage": "ranking"
+    },
+    {
+      "case": "failed and empty paths dropped",
+      "expected": "[2]",
+      "id": "RK06",
+      "observed": "[2]",
+      "pass": true,
+      "stage": "ranking"
+    },
+    {
+      "case": "non-convert-all minimum is smallest useful",
+      "expected": "25.0",
+      "id": "RK07",
+      "observed": "25.0",
+      "pass": true,
+      "stage": "ranking"
+    },
+    {
+      "case": "last slot must fill remaining",
+      "expected": "([('main', 0), ('main', 2)], None, -10)",
+      "id": "BP01",
+      "observed": "([('main', 0), ('main', 2)], None, -10)",
+      "pass": true,
+      "stage": "best-paths"
+    },
+    {
+      "case": "extra full-liquidity path recorded",
+      "expected": "([('main', 0), ('main', 1)], ('main', 2), -10)",
+      "id": "BP02",
+      "observed": "([('main', 0), ('main', 1)], ('main', 2), -10)",
+      "pass": true,
+      "stage": "best-paths"
+    },
+    {
+      "case": "unfilled remaining reported by caller",
+      "expected": "([('main', 0)], None, 40)",
+      "id": "BP03",
+      "observed": "([('main', 0)], None, 40)",
+      "pass": true,
+      "stage": "best-paths"
+    },
+    {
+      "case": "extra path merged by quality",
+      "expected": "([('extra', 0), ('main', 0)], None, 0)",
+      "id": "BP04",
+      "observed": "([('extra', 0), ('main', 0)], None, 0)",
+      "pass": true,
+      "stage": "best-paths"
+    },
+    {
+      "case": "equal quality and liquidity advances both",
+      "expected": "([('main', 0)], None, 0)",
+      "id": "BP05",
+      "observed": "([('main', 0)], None, 0)",
+      "pass": true,
+      "stage": "best-paths"
+    },
+    {
+      "case": "issuer constraint skips default path",
+      "expected": "([('main', 1)], None, 0)",
+      "id": "BP06",
+      "observed": "([('main', 1)], None, 0)",
+      "pass": true,
+      "stage": "best-paths"
+    },
+    {
+      "case": "issuer constraint skips wrong issuer",
+      "expected": "([('main', 1)], None, 0)",
+      "id": "BP07",
+      "observed": "([('main', 1)], None, 0)",
+      "pass": true,
+      "stage": "best-paths"
+    },
+    {
+      "case": "no candidates selects nothing",
+      "expected": "([], None, 100)",
+      "id": "BP08",
+      "observed": "([], None, 100)",
+      "pass": true,
+      "stage": "best-paths"
+    },
+    {
+      "case": "slots cap selected paths",
+      "expected": "([('main', 0)], ('main', 1), 0)",
+      "id": "BP09",
+      "observed": "([('main', 0)], ('main', 1), 0)",
+      "pass": true,
+      "stage": "best-paths"
+    },
+    {
+      "case": "no inputs: default paths, no partial",
+      "expected": "('flow', True, False, None, 100)",
+      "id": "RC01",
+      "observed": "('flow', True, False, None, 100)",
+      "pass": true,
+      "stage": "ripple-calc"
+    },
+    {
+      "case": "limitQuality from max/dst amounts",
+      "expected": "('flow', False, True, (100, 90), 100)",
+      "id": "RC02",
+      "observed": "('flow', False, True, (100, 90), 100)",
+      "pass": true,
+      "stage": "ripple-calc"
+    },
+    {
+      "case": "limitQuality needs positive max",
+      "expected": "('flow', True, False, None, 0)",
+      "id": "RC03",
+      "observed": "('flow', True, False, None, 0)",
+      "pass": true,
+      "stage": "ripple-calc"
+    },
+    {
+      "case": "negative max same issuer: no sendMax",
+      "expected": "('flow', True, False, None, None)",
+      "id": "RC04",
+      "observed": "('flow', True, False, None, None)",
+      "pass": true,
+      "stage": "ripple-calc"
+    },
+    {
+      "case": "negative max cross-currency: sendMax set",
+      "expected": "('flow', True, False, None, -1)",
+      "id": "RC05",
+      "observed": "('flow', True, False, None, -1)",
+      "pass": true,
+      "stage": "ripple-calc"
+    },
+    {
+      "case": "flow exception becomes tecINTERNAL",
+      "expected": "('tecINTERNAL', None, None, None, None)",
+      "id": "RC06",
+      "observed": "('tecINTERNAL', None, None, None, None)",
+      "pass": true,
+      "stage": "ripple-calc"
+    },
+    {
+      "case": "negative max other issuer: sendMax set",
+      "expected": "('flow', True, False, None, -1)",
+      "id": "RC07",
+      "observed": "('flow', True, False, None, -1)",
+      "pass": true,
+      "stage": "ripple-calc"
+    },
+    {
+      "case": "empty path has no no-ripple out",
+      "expected": "False",
+      "id": "NR01",
+      "observed": "False",
+      "pass": true,
+      "stage": "no-ripple"
+    },
+    {
+      "case": "non-account end has no no-ripple out",
+      "expected": "False",
+      "id": "NR02",
+      "observed": "False",
+      "pass": true,
+      "stage": "no-ripple"
+    },
+    {
+      "case": "account end with flag set",
+      "expected": "True",
+      "id": "NR03",
+      "observed": "True",
+      "pass": true,
+      "stage": "no-ripple"
+    },
+    {
+      "case": "frozen account counts zero",
+      "expected": "0",
+      "id": "GP01",
+      "observed": "0",
+      "pass": true,
+      "stage": "paths-out"
+    },
+    {
+      "case": "destination peer counts 10000 extra",
+      "expected": "10001",
+      "id": "GP02",
+      "observed": "10001",
+      "pass": true,
+      "stage": "paths-out"
+    },
+    {
+      "case": "no-ripple and frozen peers skipped",
+      "expected": "1",
+      "id": "GP03",
+      "observed": "1",
+      "pass": true,
+      "stage": "paths-out"
+    },
+    {
+      "case": "cached count returned as-is",
+      "expected": "42",
+      "id": "GP04",
+      "observed": "42",
+      "pass": true,
+      "stage": "paths-out"
+    },
+    {
+      "case": "exhausted line skipped, funded counted",
+      "expected": "1",
+      "id": "GP05",
+      "observed": "1",
+      "pass": true,
+      "stage": "paths-out"
+    }
+  ],
+  "digest_sha256": "6673b32143951202e8fd9354c5690446ff1c41107d4083c7490c4050ede59b02",
+  "model": "synthetic; does not execute postfiatd",
+  "passed": 60,
+  "total": 60
+}

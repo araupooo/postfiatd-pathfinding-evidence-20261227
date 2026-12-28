@@ -1,0 +1,62 @@
+PT01 payment-type PASS expected='pt_XRP_to_XRP' observed='pt_XRP_to_XRP'
+PT02 payment-type PASS expected='pt_XRP_to_nonXRP' observed='pt_XRP_to_nonXRP'
+PT03 payment-type PASS expected='pt_nonXRP_to_XRP' observed='pt_nonXRP_to_XRP'
+PT04 payment-type PASS expected='pt_nonXRP_to_same' observed='pt_nonXRP_to_same'
+PT05 payment-type PASS expected='pt_nonXRP_to_nonXRP' observed='pt_nonXRP_to_nonXRP'
+FP01 find-paths PASS expected=False observed=False
+FP02 find-paths PASS expected=False observed=False
+FP03 find-paths PASS expected=True observed=True
+FP04 find-paths PASS expected=False observed=False
+FP05 find-paths PASS expected=False observed=False
+FP06 find-paths PASS expected=False observed=False
+FP07 find-paths PASS expected=False observed=False
+FP08 find-paths PASS expected=False observed=False
+FP09 find-paths PASS expected='proceed' observed='proceed'
+FP10 find-paths PASS expected=(True, ['sfd', 'sfad']) observed=(True, ['sfd', 'sfad'])
+FP11 find-paths PASS expected=(True, ['sfd']) observed=(True, ['sfd'])
+FP12 find-paths PASS expected=(False, []) observed=(False, [])
+TB01 path-table PASS expected=[] observed=[]
+TB02 path-table PASS expected=[0, 7, 6, 12, 12] observed=[0, 7, 6, 12, 12]
+TB03 path-table PASS expected=['nt_SOURCE', 'nt_BOOKS', 'nt_ACCOUNTS', 'nt_DEST_BOOK', 'nt_DESTINATION'] observed=['nt_SOURCE', 'nt_BOOKS', 'nt_ACCOUNTS', 'nt_DEST_BOOK', 'nt_DESTINATION']
+TB04 path-table PASS expected=(True, []) observed=(True, [])
+TB05 path-table PASS expected='saaad' observed='saaad'
+LQ01 liquidity PASS expected=20.0 observed=20.0
+LQ02 liquidity PASS expected='largest' observed='largest'
+LQ03 liquidity PASS expected=('tecPATH_DRY', None, None) observed=('tecPATH_DRY', None, None)
+LQ04 liquidity PASS expected=('tesSUCCESS', 90, 1000000) observed=('tesSUCCESS', 90, 1000000)
+LQ05 liquidity PASS expected=('tesSUCCESS', 50, 2000000) observed=('tesSUCCESS', 50, 2000000)
+LQ06 liquidity PASS expected=('tesSUCCESS', 50, 1000000) observed=('tesSUCCESS', 50, 1000000)
+LQ07 liquidity PASS expected=('tefEXCEPTION', None, None) observed=('tefEXCEPTION', None, None)
+RK01 ranking PASS expected=[1, 0] observed=[1, 0]
+RK02 ranking PASS expected=[1, 0] observed=[1, 0]
+RK03 ranking PASS expected=[1, 0] observed=[1, 0]
+RK04 ranking PASS expected=[1, 0] observed=[1, 0]
+RK05 ranking PASS expected=[0, 1] observed=[0, 1]
+RK06 ranking PASS expected=[2] observed=[2]
+RK07 ranking PASS expected=25.0 observed=25.0
+BP01 best-paths PASS expected=([('main', 0), ('main', 2)], None, -10) observed=([('main', 0), ('main', 2)], None, -10)
+BP02 best-paths PASS expected=([('main', 0), ('main', 1)], ('main', 2), -10) observed=([('main', 0), ('main', 1)], ('main', 2), -10)
+BP03 best-paths PASS expected=([('main', 0)], None, 40) observed=([('main', 0)], None, 40)
+BP04 best-paths PASS expected=([('extra', 0), ('main', 0)], None, 0) observed=([('extra', 0), ('main', 0)], None, 0)
+BP05 best-paths PASS expected=([('main', 0)], None, 0) observed=([('main', 0)], None, 0)
+BP06 best-paths PASS expected=([('main', 1)], None, 0) observed=([('main', 1)], None, 0)
+BP07 best-paths PASS expected=([('main', 1)], None, 0) observed=([('main', 1)], None, 0)
+BP08 best-paths PASS expected=([], None, 100) observed=([], None, 100)
+BP09 best-paths PASS expected=([('main', 0)], ('main', 1), 0) observed=([('main', 0)], ('main', 1), 0)
+RC01 ripple-calc PASS expected=('flow', True, False, None, 100) observed=('flow', True, False, None, 100)
+RC02 ripple-calc PASS expected=('flow', False, True, (100, 90), 100) observed=('flow', False, True, (100, 90), 100)
+RC03 ripple-calc PASS expected=('flow', True, False, None, 0) observed=('flow', True, False, None, 0)
+RC04 ripple-calc PASS expected=('flow', True, False, None, None) observed=('flow', True, False, None, None)
+RC05 ripple-calc PASS expected=('flow', True, False, None, -1) observed=('flow', True, False, None, -1)
+RC06 ripple-calc PASS expected=('tecINTERNAL', None, None, None, None) observed=('tecINTERNAL', None, None, None, None)
+RC07 ripple-calc PASS expected=('flow', True, False, None, -1) observed=('flow', True, False, None, -1)
+NR01 no-ripple PASS expected=False observed=False
+NR02 no-ripple PASS expected=False observed=False
+NR03 no-ripple PASS expected=True observed=True
+GP01 paths-out PASS expected=0 observed=0
+GP02 paths-out PASS expected=10001 observed=10001
+GP03 paths-out PASS expected=1 observed=1
+GP04 paths-out PASS expected=42 observed=42
+GP05 paths-out PASS expected=1 observed=1
+passed 60/60
+digest_sha256 6673b32143951202e8fd9354c5690446ff1c41107d4083c7490c4050ede59b02
